@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI時代に生き残るためのスキルアップ戦略</title>
+    <!-- Tailwind CSSを読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- フォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 未来と原始的な要素を混ぜたカスタムスタイル */
+        body {
+            font-family: 'Inter', 'Noto Serif JP', sans-serif;
+            background-color: #0d0d1a;
+            color: #e0e0e0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .slide-container {
+            width: 90vw;
+            max-width: 1200px;
+            height: 80vh;
+            max-height: 800px;
+            position: relative;
+            background-color: rgba(25, 25, 35, 0.7);
+            border: 2px solid rgba(100, 100, 150, 0.5);
+            border-radius: 2rem;
+            box-shadow: 0 0 40px rgba(100, 100, 250, 0.2);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(80%) blur(5px);
+            transition: filter 0.8s ease-in-out;
+        }
+        .slide.active .slide-bg {
+            filter: grayscale(0%) blur(0px);
+        }
+        h1, h2 {
+            font-family: 'Noto Serif JP', serif;
+            text-shadow: 0 0 10px #7b68ee, 0 0 20px #7b68ee;
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #a0a0ff;
+        }
+        p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            max-width: 70%;
+            margin-top: 1rem;
+        }
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(50, 50, 70, 0.6);
+            color: #e0e0e0;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-size: 2rem;
+            border-radius: 50%;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            z-index: 10;
+        }
+        .nav-button:hover {
+            background-color: rgba(80, 80, 100, 0.8);
+            box-shadow: 0 0 15px rgba(123, 104, 238, 0.5);
+        }
+        #prevBtn {
+            left: 1rem;
+        }
+        #nextBtn {
+            right: 1rem;
+        }
+        .progress-bar {
+            position: absolute;
+            bottom: 1rem;
+            width: 80%;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #7b68ee;
+            transition: width 0.8s ease-in-out;
+        }
+        .image-placeholder {
+            width: 80%;
+            height: 50%;
+            background-size: cover;
+            background-position: center;
+            border-radius: 1rem;
+            border: 2px solid #7b68ee;
+            margin-top: 2rem;
+        }
+        .sub-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Unsplashの画像に置き換えました -->
+
+        <!-- スライド1 -->
+        <div class="slide active" id="slide1">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1549490349-064335277b28?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+            <h1 class="text-white text-5xl">非エンジニア向け</h1>
+            <h2 class="text-4xl mt-4">AI時代に生き残るためのスキルアップ戦略</h2>
+        </div>
+
+        <!-- スライド2 -->
+        <div class="slide" id="slide2">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1517400588663-8321454559b1?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+            <h2>AIは脅威ではない</h2>
+            <p>AIは人類の歴史における強力な「新しい道具」です。火や車、インターネットと同じように、使い方を学び、適応することで、私たちの生活や仕事を豊かにしてくれます。</p>
+        </div>
+
+        <!-- スライド3 -->
+        <div class="slide" id="slide3">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1622998396347-97554f738b4d?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+            <h2>スキル1: 「人間らしさ」を磨く</h2>
+            <p>AIが代替できない、最も価値のあるスキルです。複雑な問題を多角的に考える「クリティカルシンキング」、他者の感情や意図を理解する「共感力」、そして「創造性」を高めましょう。</p>
+        </div>
+
+        <!-- スライド4 -->
+        <div class="slide" id="slide4">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1629904851759-4d62b9f3630f?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+            <h2>スキル2: 「AIを使いこなす力」</h2>
+            <p>AIに的確な指示を出す「プロンプトエンジニアリング」は、AIを使いこなすための基本。ChatGPTや画像生成AIなど、様々なツールを自分の仕事に統合する力を身につけましょう。</p>
+        </div>
+
+        <!-- スライド5 -->
+        <div class="slide" id="slide5">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b2baf?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+            <h2>スキル3: 「適応力」</h2>
+            <p>AI技術は日々進化しています。新しい技術を恐れず、常に学習を続ける姿勢が何よりも重要です。オンラインコースやコミュニティを活用し、最新の情報をキャッチアップしましょう。</p>
+        </div>
+
+        <!-- スライド6 -->
+        <div class="slide" id="slide6">
+            <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1542475026-665e8a719999?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+            <h2>まとめ: AI時代を生き抜くために</h2>
+            <p>人間らしさ、AI活用力、適応力を掛け合わせることで、あなただけのユニークな価値が生まれます。AIをパートナーとして、未来を切り拓いていきましょう。</p>
+        </div>
+
+        <!-- ナビゲーションボタン -->
+        <button id="prevBtn" class="nav-button">&lt;</button>
+        <button id="nextBtn" class="nav-button">&gt;</button>
+
+        <!-- プログレスバー -->
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressFill = document.getElementById('progress-fill');
+            let currentSlide = 0;
+
+            // スライド表示を更新する関数
+            function updateSlide() {
+                slides.forEach((slide, index) => {
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+
+                // プログレスバーを更新
+                const progressPercentage = ((currentSlide + 1) / slides.length) * 100;
+                progressFill.style.width = `${progressPercentage}%`;
+            }
+
+            // 次のスライドへ
+            nextBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateSlide();
+            });
+
+            // 前のスライドへ
+            prevBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                updateSlide();
+            });
+
+            // 最初のスライドを表示
+            updateSlide();
+        });
+    </script>
+
+</body>
+</html>
